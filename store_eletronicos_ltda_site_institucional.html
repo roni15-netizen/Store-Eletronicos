@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Eletrônicos | Tecnologia, Smartphones, Áudio &amp; Informática</title>
+  <meta name="description" content="Store Eletronicos LTDA (CNPJ 55.705.759/0001-61) - Curadoria especializada em smartphones, áudio, wearables, informática e acessórios eletrônicos com garantia e procedência." />
+
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090D16',
+            slatecard: '#111827',
+            slatedeep: '#1F2937',
+            lighttext: '#F9FAFB',
+            mutedtext: '#9CA3AF',
+            electric: {
+              DEFAULT: '#3B82F6',
+              light: '#60A5FA',
+              dark: '#2563EB',
+            },
+            cyanvib: {
+              DEFAULT: '#06B6D4',
+              light: '#22D3EE',
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            tech: '0 14px 34px -10px rgba(59, 130, 246, 0.35)',
+            cyan: '0 12px 30px -10px rgba(6, 182, 212, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090D16;
+      color: #F9FAFB;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .tech-gradient-text {
+      background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 48%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tech-bg {
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(59, 130, 246, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 14% 82%, rgba(6, 182, 212, 0.14) 0%, transparent 42%),
+        linear-gradient(to bottom, rgba(9, 13, 22, 0.78), rgba(9, 13, 22, 0.98)),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, auto, 42px 42px, 42px 42px;
+    }
+
+    .card-tech-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-tech-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(59, 130, 246, 0.26);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-electric selection:text-white">
+
+  <!-- ==================== CABEÇALHO FIXO (GLASSMORPHISM) ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slatedeep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logotipo Vetorial Exclusivo SVG + Marca -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-xl border border-electric/50 bg-slatecard flex items-center justify-center group-hover:border-cyanvib group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-electric-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+            <circle cx="12" cy="12" r="3" stroke="#06B6D4" />
+            <line x1="12" y1="2" x2="12" y2="9" />
+            <line x1="21" y1="17" x2="14.6" y2="13.5" />
+            <line x1="3" y1="17" x2="9.4" y2="13.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-lg sm:text-xl font-bold tracking-wide text-lighttext leading-none">
+            STORE ELETRÔNICOS
+          </span>
+          <span class="block text-[10px] tracking-[0.26em] text-cyanvib uppercase mt-1 font-semibold">
+            Tecnologia &amp; Performance
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mutedtext">
+        <a href="#inicio" class="hover:text-lighttext transition-colors">Início</a>
+        <a href="#sobre" class="hover:text-lighttext transition-colors">Sobre</a>
+        <a href="#catalogo" class="hover:text-lighttext transition-colors">Catálogo</a>
+        <a href="#diferenciais" class="hover:text-lighttext transition-colors">Diferenciais</a>
+        <a href="#contato" class="hover:text-lighttext transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openQuoteModal('Smartphone Linha Pro / Flagship')" class="bg-electric hover:bg-electric-dark text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-tech cursor-pointer">
+          Solicitar Orçamento
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl border border-slatedeep bg-slatecard text-lighttext hover:border-electric/60 transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-slatecard border-b border-slatedeep px-6 py-5 space-y-2 text-sm shadow-2xl">
+      <a href="#inicio" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-lighttext hover:bg-slatedeep hover:text-cyanvib transition">Início</a>
+      <a href="#sobre" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-lighttext hover:bg-slatedeep hover:text-cyanvib transition">Sobre</a>
+      <a href="#catalogo" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-lighttext hover:bg-slatedeep hover:text-cyanvib transition">Catálogo</a>
+      <a href="#diferenciais" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-lighttext hover:bg-slatedeep hover:text-cyanvib transition">Diferenciais</a>
+      <a href="#contato" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-lighttext hover:bg-slatedeep hover:text-cyanvib transition">Contato &amp; Orçamento</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="hero-tech-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-slatedeep relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slatecard border border-electric/35 text-cyanvib text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-cyanvib animate-pulse"></span>
+            Store Eletronicos LTDA • Tecnologia Selecionada
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] text-lighttext">
+            Inovação, desempenho e <span class="tech-gradient-text">tecnologia de ponta</span> ao seu alcance.
+          </h1>
+
+          <p class="text-mutedtext text-base sm:text-lg max-w-2xl leading-relaxed">
+            Na <strong class="text-lighttext font-semibold">Store Eletrônicos</strong>, reunimos os melhores smartphones, dispositivos de áudio, wearables, informática e acessórios originais com procedência garantida e consultoria especializada.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#catalogo" class="bg-electric hover:bg-electric-dark text-white font-semibold px-7 py-4 rounded-xl transition shadow-tech flex items-center gap-2.5">
+              <span>Ver Catálogo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button onclick="openQuoteModal('Consultoria Especializada / Cotação Geral')" class="px-7 py-4 rounded-xl border border-slatedeep bg-slatecard/70 hover:border-cyanvib/70 text-lighttext font-semibold transition cursor-pointer">
+              Falar com Consultor
+            </button>
+          </div>
+
+          <!-- Indicadores Rápidos -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slatedeep max-w-xl">
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-cyanvib">Garantia &amp; Procedência</p>
+              <p class="text-xs text-mutedtext mt-0.5">Produtos selecionados e lacrados</p>
+            </div>
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-electric-light">Entrega Rápida</p>
+              <p class="text-xs text-mutedtext mt-0.5">Agilidade na separação e envio</p>
+            </div>
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-cyanvib">Atendimento Especializado</p>
+              <p class="text-xs text-mutedtext mt-0.5">Suporte técnico pré e pós-venda</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão Visual Lateral com Brasão Tecnológico -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-slatecard border border-electric/35 p-7 sm:p-9 shadow-2xl">
+            <div class="absolute -top-4 -right-4 w-28 h-28 bg-cyanvib/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col items-center text-center border border-slatedeep rounded-xl p-6 sm:p-7 bg-obsidian/80">
+              <!-- Emblema Geométrico Tecnológico SVG -->
+              <svg class="w-24 h-24 text-electric-light mb-4" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="46" stroke="#3B82F6" stroke-width="1.4" stroke-dasharray="5 3" />
+                <circle cx="50" cy="50" r="39" stroke="#06B6D4" stroke-width="0.9" opacity="0.55" />
+                <polygon points="50,20 75,35 75,65 50,80 25,65 25,35" stroke="#60A5FA" stroke-width="2.2" fill="rgba(59,130,246,0.08)" />
+                <circle cx="50" cy="50" r="9" stroke="#06B6D4" stroke-width="2.2" />
+                <line x1="50" y1="20" x2="50" y2="41" stroke="#60A5FA" stroke-width="1.8" />
+                <line x1="75" y1="65" x2="58" y2="55" stroke="#60A5FA" stroke-width="1.8" />
+                <line x1="25" y1="65" x2="42" y2="55" stroke="#60A5FA" stroke-width="1.8" />
+              </svg>
+
+              <span class="text-[11px] uppercase tracking-[0.28em] text-cyanvib font-semibold">Central Oficial de Vendas</span>
+              <h2 class="font-display text-2xl sm:text-[1.65rem] font-bold text-lighttext mt-1">STORE ELETRÔNICOS</h2>
+              <p class="text-xs text-mutedtext mt-1.5">
+                CNPJ: 55.705.759/0001-61 • Varejo &amp; Corporativo
+              </p>
+
+              <div class="w-full h-px bg-slatedeep my-5"></div>
+
+              <div class="w-full space-y-2.5 text-left text-xs sm:text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-mutedtext">Segunda a Sexta</span>
+                  <span class="text-lighttext font-semibold">09:00 às 18:30</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-mutedtext">Sábado</span>
+                  <span class="text-lighttext font-semibold">09:00 às 14:00</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-mutedtext">Canal Direto</span>
+                  <a href="#contato" class="text-cyanvib hover:text-cyanvib-light font-semibold transition">(11) 99999-0000</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-mutedtext px-1">
+              <span>Atendimento ágil via protocolo</span>
+              <button onclick="openQuoteModal('Smartphone Linha Pro / Flagship')" class="text-electric-light hover:text-cyanvib font-semibold transition cursor-pointer">
+                Cotar Agora &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO SOBRE A EMPRESA ==================== -->
+  <section id="sobre" class="py-20 lg:py-24 border-b border-slatedeep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Narrativa Institucional -->
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyanvib">Sobre a Empresa</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-lighttext leading-tight">
+            Curadoria inteligente em eletrônicos com transparência e confiança.
+          </h2>
+          <p class="text-mutedtext leading-relaxed">
+            A <strong class="text-lighttext font-semibold">Store Eletronicos LTDA</strong> (<span class="text-lighttext font-mono text-xs">CNPJ 55.705.759/0001-61</span>) atua com foco na comercialização de equipamentos eletrônicos, dispositivos móveis, soluções de áudio e periféricos de informática que elevam a produtividade e o entretenimento do dia a dia.
+          </p>
+          <p class="text-mutedtext leading-relaxed">
+            Nosso compromisso é oferecer orientação técnica clara antes da compra, procedência comprovada em cada item e agilidade no atendimento tanto para clientes finais quanto para empresas que buscam renovar seus equipamentos.
+          </p>
+        </div>
+
+        <!-- 4 Cartões de Pilares -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 reveal">
+          <!-- Pilar 1 -->
+          <div class="bg-slatecard border border-slatedeep rounded-2xl p-6 card-tech-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric/15 text-electric-light flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="7" y="2" width="10" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-lighttext mb-2">Smartphones &amp; Mobile</h3>
+            <p class="text-sm text-mutedtext leading-relaxed">
+              Aparelhos das principais marcas globais, carregadores turbo homologados, películas de alta resistência e acessórios originais.
+            </p>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="bg-slatecard border border-slatedeep rounded-2xl p-6 card-tech-hover">
+            <div class="w-11 h-11 rounded-xl bg-cyanvib/15 text-cyanvib flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-lighttext mb-2">Áudio &amp; Wearables</h3>
+            <p class="text-sm text-mutedtext leading-relaxed">
+              Fones Bluetooth TWS com cancelamento de ruído, headsets profissionais, caixas de som portáteis e smartwatches de alta precisão.
+            </p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="bg-slatecard border border-slatedeep rounded-2xl p-6 card-tech-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric/15 text-electric-light flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-lighttext mb-2">Informática &amp; Periféricos</h3>
+            <p class="text-sm text-mutedtext leading-relaxed">
+              Notebooks, monitores, SSDs de alta velocidade, teclados mecânicos, mouses ergonômicos, hubs USB-C e soluções de conectividade.
+            </p>
+          </div>
+
+          <!-- Pilar 4 -->
+          <div class="bg-slatecard border border-slatedeep rounded-2xl p-6 card-tech-hover">
+            <div class="w-11 h-11 rounded-xl bg-cyanvib/15 text-cyanvib flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-lighttext mb-2">Garantia &amp; Suporte</h3>
+            <p class="text-sm text-mutedtext leading-relaxed">
+              Nota fiscal, garantia assegurada, orientação de configuração inicial e suporte dedicado para tirar dúvidas sobre compatibilidade.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATÁLOGO FILTRÁVEL DE PRODUTOS ==================== -->
+  <section id="catalogo" class="py-20 lg:py-24 bg-slatecard/35 border-b border-slatedeep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyanvib">Catálogo de Soluções</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-lighttext mt-2">
+          Linhas selecionadas para máximo desempenho
+        </h2>
+        <p class="text-mutedtext text-sm sm:text-base mt-3">
+          Filtre por categoria e clique em <strong class="text-lighttext">Consultar Disponibilidade</strong> para receber valores atualizados e condições de entrega.
+        </p>
+
+        <!-- Abas de Filtro -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-slatecard border border-slatedeep">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-electric text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="smartphones" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-mutedtext hover:text-lighttext transition cursor-pointer">
+            Smartphones &amp; Mobile
+          </button>
+          <button data-filter="audio" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-mutedtext hover:text-lighttext transition cursor-pointer">
+            Áudio &amp; Wearables
+          </button>
+          <button data-filter="informatica" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-mutedtext hover:text-lighttext transition cursor-pointer">
+            Informática &amp; Acessórios
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 6 Linhas de Produtos -->
+      <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Item 1 -->
+        <article data-category="smartphones" class="catalog-card reveal bg-slatecard border border-electric/45 rounded-2xl p-6 flex flex-col justify-between card-tech-hover relative">
+          <span class="absolute -top-3 right-5 bg-gradient-to-r from-electric to-cyanvib text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Mais Procurado
+          </span>
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-cyanvib font-semibold">Smartphones &amp; Mobile</span>
+              <span class="text-xs font-mono text-electric-light bg-electric/10 px-2.5 py-1 rounded-md">5G • 128GB–1TB</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-lighttext mt-3">Smartphones Linha Pro &amp; Flagship</h3>
+            <p class="text-sm text-mutedtext mt-2 leading-relaxed">
+              Modelos de última geração com telas AMOLED/OLED de alta taxa de atualização, câmeras profissionais e garantia nacional oficial.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slatedeep flex items-center justify-between">
+            <span class="text-xs text-mutedtext">Pronta entrega / Encomenda</span>
+            <button onclick="openQuoteModal('Smartphone Linha Pro / Flagship')" class="text-xs font-semibold text-cyanvib hover:text-cyanvib-light flex items-center gap-1 cursor-pointer">
+              Consultar Disponibilidade <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article data-category="smartphones" class="catalog-card reveal bg-slatecard border border-slatedeep rounded-2xl p-6 flex flex-col justify-between card-tech-hover">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-cyanvib font-semibold">Smartphones &amp; Mobile</span>
+              <span class="text-xs font-mono text-electric-light bg-electric/10 px-2.5 py-1 rounded-md">USB-C • GaN</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-lighttext mt-3">Carregadores Turbo &amp; Power Banks</h3>
+            <p class="text-sm text-mutedtext mt-2 leading-relaxed">
+              Fontes de carregamento rápido de 20W a 100W com tecnologia GaN, cabos reforçados em nylon e baterias portáteis de alta capacidade.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slatedeep flex items-center justify-between">
+            <span class="text-xs text-mutedtext">Homologados &amp; Seguros</span>
+            <button onclick="openQuoteModal('Carregadores Turbo GaN & Power Banks')" class="text-xs font-semibold text-cyanvib hover:text-cyanvib-light flex items-center gap-1 cursor-pointer">
+              Consultar Disponibilidade <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article data-category="audio" class="catalog-card reveal bg-slatecard border border-slatedeep rounded-2xl p-6 flex flex-col justify-between card-tech-hover relative">
+          <span class="absolute -top-3 right-5 bg-slatedeep border border-cyanvib/40 text-cyanvib text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Alta Fidelidade
+          </span>
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-cyanvib font-semibold">Áudio &amp; Wearables</span>
+              <span class="text-xs font-mono text-electric-light bg-electric/10 px-2.5 py-1 rounded-md">ANC • BT 5.3</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-lighttext mt-3">Fones TWS &amp; Headsets Wireless</h3>
+            <p class="text-sm text-mutedtext mt-2 leading-relaxed">
+              Fones intra-auriculares e headphones circumaurais com cancelamento ativo de ruído, baixa latência e bateria de longa duração.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slatedeep flex items-center justify-between">
+            <span class="text-xs text-mutedtext">Música, jogos e chamadas</span>
+            <button onclick="openQuoteModal('Fones TWS & Headsets Wireless')" class="text-xs font-semibold text-cyanvib hover:text-cyanvib-light flex items-center gap-1 cursor-pointer">
+              Consultar Disponibilidade <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article data-category="audio" class="catalog-card reveal bg-slatecard border border-slatedeep rounded-2xl p-6 flex flex-col justify-between card-tech-hover">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-cyanvib font-semibold">Áudio &amp; Wearables</span>
+              <span class="text-xs font-mono text-electric-light bg-electric/10 px-2.5 py-1 rounded-md">GPS • IP68</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-lighttext mt-3">Smartwatches &amp; Pulseiras Inteligentes</h3>
+            <p class="text-sm text-mutedtext mt-2 leading-relaxed">
+              Monitoramento avançado de saúde, esportes, notificações inteligentes e resistência à água com telas de alto brilho.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slatedeep flex items-center justify-between">
+            <span class="text-xs text-mutedtext">Compatível iOS &amp; Android</span>
+            <button onclick="openQuoteModal('Smartwatches & Pulseiras Inteligentes')" class="text-xs font-semibold text-cyanvib hover:text-cyanvib-light flex items-center gap-1 cursor-pointer">
+              Consultar Disponibilidade <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article data-category="informatica" class="catalog-card reveal bg-slatecard border border-slatedeep rounded-2xl p-6 flex flex-col justify-between card-tech-hover">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-cyanvib font-semibold">Informática &amp; Acessórios</span>
+              <span class="text-xs font-mono text-electric-light bg-electric/10 px-2.5 py-1 rounded-md">NVMe • Wi-Fi 6</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-lighttext mt-3">Notebooks, SSDs &amp; Armazenamento</h3>
+            <p class="text-sm text-mutedtext mt-2 leading-relaxed">
+              Equipamentos para trabalho, estudo e performance, além de unidades SSD NVMe, HDs externos e cartões de memória de alta leitura.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slatedeep flex items-center justify-between">
+            <span class="text-xs text-mutedtext">Varejo &amp; Empresas</span>
+            <button onclick="openQuoteModal('Notebooks, SSDs & Armazenamento')" class="text-xs font-semibold text-cyanvib hover:text-cyanvib-light flex items-center gap-1 cursor-pointer">
+              Consultar Disponibilidade <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article data-category="informatica" class="catalog-card reveal bg-slatecard border border-slatedeep rounded-2xl p-6 flex flex-col justify-between card-tech-hover">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-cyanvib font-semibold">Informática &amp; Acessórios</span>
+              <span class="text-xs font-mono text-electric-light bg-electric/10 px-2.5 py-1 rounded-md">Setup &amp; Office</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-lighttext mt-3">Periféricos, Hubs &amp; Conectividade</h3>
+            <p class="text-sm text-mutedtext mt-2 leading-relaxed">
+              Teclados mecânicos e slim, mouses sem fio, webcams Full HD, adaptadores multiportas USB-C/HDMI e roteadores Mesh.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slatedeep flex items-center justify-between">
+            <span class="text-xs text-mutedtext">Setup completo</span>
+            <button onclick="openQuoteModal('Periféricos, Hubs & Conectividade')" class="text-xs font-semibold text-cyanvib hover:text-cyanvib-light flex items-center gap-1 cursor-pointer">
+              Consultar Disponibilidade <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DIFERENCIAIS / ATENDIMENTO CORPORATIVO E VAREJO ==================== -->
+  <section id="diferenciais" class="py-20 border-b border-slatedeep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-slatecard via-slatecard to-obsidian border border-electric/35 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-72 h-72 bg-electric/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyanvib">Varejo &amp; Atendimento Corporativo</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-lighttext leading-tight">
+              Cotações sob demanda, kits empresariais e encomendas de modelos específicos.
+            </h2>
+            <p class="text-mutedtext leading-relaxed text-sm sm:text-base">
+              Procura uma configuração específica de smartphone, notebook ou lote de periféricos para sua equipe? Nossa equipe realiza cotações personalizadas com transparência, nota fiscal e agilidade.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <button onclick="openQuoteModal('Cotação Corporativa / Encomenda Sob Demanda')" class="w-full sm:w-auto bg-electric hover:bg-electric-dark text-white font-semibold px-8 py-4 rounded-xl transition shadow-tech text-center cursor-pointer">
+              Solicitar Cotação Personalizada
+            </button>
+            <a href="#contato" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-slatedeep bg-obsidian/60 hover:border-cyanvib text-lighttext font-semibold text-center transition">
+              Ir para Atendimento Rápido
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTATO & ORÇAMENTO RÁPIDO ==================== -->
+  <section id="contato" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Canais de Atendimento (Espaços Reservados) -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyanvib">Canais de Atendimento</span>
+            <h2 class="font-display text-3xl font-bold text-lighttext mt-2">Fale com a Store Eletrônicos</h2>
+            <p class="text-mutedtext text-sm mt-2 leading-relaxed">
+              Consulte disponibilidade de estoque, prazos de envio e condições comerciais diretamente com nossos consultores.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <!-- Telefone / WhatsApp (Espaço Reservado) -->
+            <div class="p-5 rounded-2xl bg-slatecard border border-slatedeep">
+              <p class="text-xs uppercase tracking-wider text-cyanvib font-semibold">Telefone &amp; WhatsApp</p>
+              <p class="text-lighttext font-semibold text-base mt-1">(11) 99999-0000</p>
+              <a href="https://wa.me/5511999990000" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-electric-light hover:text-cyanvib transition">
+                <span>Iniciar atendimento via WhatsApp &rarr;</span>
+              </a>
+            </div>
+
+            <!-- E-mail (Espaço Reservado) -->
+            <div class="p-5 rounded-2xl bg-slatecard border border-slatedeep">
+              <p class="text-xs uppercase tracking-wider text-cyanvib font-semibold">E-mail Comercial</p>
+              <a href="mailto:contato@storeeletronicos.com.br" class="text-lighttext font-medium mt-1 block hover:text-cyanvib transition">
+                contato@storeeletronicos.com.br
+              </a>
+              <p class="text-xs text-mutedtext mt-1">Cotações, notas fiscais e suporte pós-venda.</p>
+            </div>
+
+            <!-- Localização (Espaço Reservado) -->
+            <div class="p-5 rounded-2xl bg-slatecard border border-slatedeep">
+              <p class="text-xs uppercase tracking-wider text-cyanvib font-semibold">Atendimento &amp; Logística</p>
+              <p class="text-lighttext font-medium mt-1">Endereço Comercial — Brasil</p>
+              <p class="text-mutedtext mt-0.5">Consulte entrega e envio para sua região.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário Rápido de Orçamento / Consulta -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-slatecard border border-slatedeep rounded-2xl p-6 sm:p-8 shadow-xl">
+            <h3 class="font-display text-2xl font-bold text-lighttext">Solicitar Orçamento Rápido</h3>
+            <p class="text-sm text-mutedtext mt-1 mb-6">
+              Preencha os dados abaixo para gerar um protocolo de atendimento (<span class="font-mono text-cyanvib">SE-XXXX</span>), copiar o resumo ou enviar direto no WhatsApp.
+            </p>
+
+            <form id="quickQuoteForm" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="quickName" class="block text-xs uppercase tracking-wider text-mutedtext mb-1.5">Seu Nome *</label>
+                  <input type="text" id="quickName" required placeholder="Ex: Lucas Almeida" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric" />
+                </div>
+                <div>
+                  <label for="quickPhone" class="block text-xs uppercase tracking-wider text-mutedtext mb-1.5">Seu Telefone / WhatsApp *</label>
+                  <input type="tel" id="quickPhone" required placeholder="(11) 98888-7777" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="quickCategory" class="block text-xs uppercase tracking-wider text-mutedtext mb-1.5">Produto / Categoria de Interesse *</label>
+                  <select id="quickCategory" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric">
+                    <option value="Smartphone Linha Pro / Flagship">Smartphones &amp; Mobile</option>
+                    <option value="Carregadores Turbo GaN & Power Banks">Carregadores &amp; Acessórios Mobile</option>
+                    <option value="Fones TWS & Headsets Wireless">Áudio (Fones TWS &amp; Headsets)</option>
+                    <option value="Smartwatches & Pulseiras Inteligentes">Wearables &amp; Smartwatches</option>
+                    <option value="Notebooks, SSDs & Armazenamento">Informática (Notebooks &amp; SSDs)</option>
+                    <option value="Periféricos, Hubs & Conectividade">Periféricos &amp; Conectividade</option>
+                    <option value="Cotação Corporativa / Encomenda Sob Demanda">Cotação Corporativa / Sob Demanda</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="quickModel" class="block text-xs uppercase tracking-wider text-mutedtext mb-1.5">Modelo Desejado / Mensagem *</label>
+                  <input type="text" id="quickModel" required placeholder="Ex: Smartphone 256GB ou Fone ANC" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric" />
+                </div>
+              </div>
+
+              <div id="quickError" class="hidden p-3.5 rounded-xl bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-medium"></div>
+
+              <button type="submit" class="w-full bg-electric hover:bg-electric-dark text-white font-semibold py-3.5 rounded-xl transition shadow-tech cursor-pointer">
+                Gerar Protocolo de Orçamento
+              </button>
+            </form>
+
+            <!-- Resultado do Protocolo Gerado -->
+            <div id="quickResultBox" class="hidden mt-6 p-5 rounded-2xl bg-obsidian border border-electric/45 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-display text-base font-bold text-lighttext">Protocolo de Cotação Gerado</span>
+                <span id="quickProtocolBadge" class="px-3 py-1 rounded-full bg-electric text-white font-mono text-xs font-bold"></span>
+              </div>
+
+              <pre id="quickFormattedSummary" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-mutedtext bg-slatecard/90 p-3.5 rounded-xl border border-slatedeep leading-relaxed"></pre>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="copyQuoteText('quickFormattedSummary', 'quickCopyFeedback')" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-dark text-white text-xs font-semibold transition cursor-pointer">
+                    Copiar Solicitação
+                  </button>
+                  <button type="button" onclick="openWhatsAppFromSummary('quickFormattedSummary')" class="px-4 py-2.5 rounded-xl border border-cyanvib/60 hover:bg-cyanvib/15 text-cyanvib text-xs font-semibold transition cursor-pointer">
+                    Abrir no WhatsApp
+                  </button>
+                </div>
+                <span id="quickCopyFeedback" class="text-xs text-cyanvib font-semibold hidden">Solicitação copiada para a área de transferência!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ CORPORATIVO ==================== -->
+  <footer class="bg-slatecard border-t border-slatedeep py-12 text-xs text-mutedtext">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slatedeep">
+        <div>
+          <span class="font-display text-lg font-bold text-lighttext tracking-wide">STORE ELETRÔNICOS</span>
+          <p class="mt-1 text-mutedtext">Smartphones, áudio, wearables, informática e soluções tecnológicas com procedência e garantia.</p>
+        </div>
+        <div class="flex flex-wrap gap-6 font-medium">
+          <a href="#inicio" class="hover:text-cyanvib transition">Início</a>
+          <a href="#sobre" class="hover:text-cyanvib transition">Sobre</a>
+          <a href="#catalogo" class="hover:text-cyanvib transition">Catálogo</a>
+          <a href="#diferenciais" class="hover:text-cyanvib transition">Diferenciais</a>
+          <a href="#contato" class="hover:text-cyanvib transition">Contato</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 leading-relaxed">
+        <div>
+          <p class="text-lighttext font-semibold">STORE ELETRONICOS LTDA — CNPJ: 55.705.759/0001-61</p>
+          <p>Tel/WhatsApp: (11) 99999-0000 • E-mail: contato@storeeletronicos.com.br • Endereço Comercial — Brasil</p>
+        </div>
+        <p class="sm:text-right text-mutedtext">
+          &copy; <span id="currentYear"></span> Store Eletronicos LTDA. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL INTERATIVO DE CONSULTA / ORÇAMENTO ==================== -->
+  <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slatecard border border-electric/45 rounded-2xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeQuoteModal()" aria-label="Fechar janela" class="absolute top-4 right-4 text-mutedtext hover:text-lighttext p-1.5 rounded-lg hover:bg-slatedeep transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.25em] text-cyanvib font-semibold">Consulta &amp; Cotação</span>
+      <h3 class="font-display text-2xl font-bold text-lighttext mt-1">Store Eletrônicos</h3>
+      <p class="text-xs text-mutedtext mt-1 mb-5">Gere seu protocolo de atendimento e envie diretamente para nossa equipe.</p>
+
+      <form id="modalQuoteForm" class="space-y-4" novalidate>
+        <div>
+          <label for="modalName" class="block text-xs uppercase tracking-wider text-mutedtext mb-1">Seu Nome *</label>
+          <input type="text" id="modalName" required placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric" />
+        </div>
+
+        <div>
+          <label for="modalPhone" class="block text-xs uppercase tracking-wider text-mutedtext mb-1">Telefone / WhatsApp *</label>
+          <input type="tel" id="modalPhone" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric" />
+        </div>
+
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-mutedtext mb-1">Produto / Categoria *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric">
+            <option value="Smartphone Linha Pro / Flagship">Smartphone Linha Pro / Flagship</option>
+            <option value="Carregadores Turbo GaN & Power Banks">Carregadores Turbo GaN &amp; Power Banks</option>
+            <option value="Fones TWS & Headsets Wireless">Fones TWS &amp; Headsets Wireless</option>
+            <option value="Smartwatches & Pulseiras Inteligentes">Smartwatches &amp; Pulseiras Inteligentes</option>
+            <option value="Notebooks, SSDs & Armazenamento">Notebooks, SSDs &amp; Armazenamento</option>
+            <option value="Periféricos, Hubs & Conectividade">Periféricos, Hubs &amp; Conectividade</option>
+            <option value="Consultoria Especializada / Cotação Geral">Consultoria Especializada / Cotação Geral</option>
+            <option value="Cotação Corporativa / Encomenda Sob Demanda">Cotação Corporativa / Encomenda Sob Demanda</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modalModel" class="block text-xs uppercase tracking-wider text-mutedtext mb-1">Modelo / Especificação Desejada *</label>
+          <input type="text" id="modalModel" required placeholder="Ex: Capacidade, cor, quantidade ou dúvida" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slatedeep text-lighttext text-sm focus:outline-none focus:border-electric" />
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-medium"></div>
+
+        <button type="submit" class="w-full bg-electric hover:bg-electric-dark text-white font-semibold py-3 rounded-xl transition shadow-tech cursor-pointer">
+          Gerar Protocolo de Atendimento
+        </button>
+      </form>
+
+      <!-- Protocolo Gerado no Modal -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-xl bg-obsidian border border-electric/45 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-sm font-bold text-lighttext">Protocolo Confirmado</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-electric text-white font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-mutedtext bg-slatecard/90 p-3 rounded-lg border border-slatedeep leading-relaxed"></pre>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyQuoteText('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-lg bg-electric hover:bg-electric-dark text-white text-xs font-semibold transition cursor-pointer">
+              Copiar Solicitação
+            </button>
+            <button type="button" onclick="openWhatsAppFromSummary('modalFormattedSummary')" class="px-3.5 py-2 rounded-lg border border-cyanvib/60 hover:bg-cyanvib/15 text-cyanvib text-xs font-semibold transition cursor-pointer">
+              Abrir no WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-cyanvib font-semibold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    // Constante de espaço reservado para WhatsApp (edite facilmente aqui quando necessário)
+    const WHATSAPP_NUMBER = "5511999990000";
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro interativo do catálogo
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.catalog-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-electric', 'text-white', 'font-semibold');
+          b.classList.add('text-mutedtext', 'font-medium');
+        });
+        btn.classList.add('bg-electric', 'text-white', 'font-semibold');
+        btn.classList.remove('text-mutedtext', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        catalogCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Controle do Modal de Orçamento
+    const quoteModal = document.getElementById('quoteModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openQuoteModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      quoteModal.classList.remove('hidden');
+      quoteModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuoteModal() {
+      quoteModal.classList.add('hidden');
+      quoteModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    quoteModal.addEventListener('click', (e) => {
+      if (e.target === quoteModal) closeQuoteModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !quoteModal.classList.contains('hidden')) {
+        closeQuoteModal();
+      }
+    });
+
+    // Geração de protocolo SE-XXXX
+    function buildQuoteProtocol(name, phone, item, model) {
+      const protocol = 'SE-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `STORE ELETRONICOS LTDA (CNPJ: 55.705.759/0001-61)\n` +
+        `Protocolo de Atendimento: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `Contato: ${phone}\n` +
+        `Categoria/Produto: ${item}\n` +
+        `Modelo/Detalhes: ${model}`;
+
+      return { protocol, summary };
+    }
+
+    // Submissão do formulário rápido
+    document.getElementById('quickQuoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('quickName').value.trim();
+      const phone = document.getElementById('quickPhone').value.trim();
+      const category = document.getElementById('quickCategory').value;
+      const model = document.getElementById('quickModel').value.trim();
+      const errorBox = document.getElementById('quickError');
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Por favor, informe seu nome para gerar o protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!phone) {
+        errorBox.textContent = 'Informe um número de telefone ou WhatsApp para retorno.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!model) {
+        errorBox.textContent = 'Informe o modelo desejado ou uma breve descrição da sua consulta.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('quickCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildQuoteProtocol(name, phone, category, model);
+
+      document.getElementById('quickProtocolBadge').textContent = protocol;
+      document.getElementById('quickFormattedSummary').textContent = summary;
+      document.getElementById('quickResultBox').classList.remove('hidden');
+    });
+
+    // Submissão do formulário do modal
+    document.getElementById('modalQuoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const item = modalItemSelect.value;
+      const model = document.getElementById('modalModel').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2 || !phone || !model) {
+        errorBox.textContent = 'Por favor, preencha todos os campos obrigatórios para gerar o protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildQuoteProtocol(name, phone, item, model);
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar solicitação para área de transferência
+    function copyQuoteText(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto acima para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Abrir WhatsApp com o resumo do protocolo
+    function openWhatsAppFromSummary(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(text);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Animação suave ao rolar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
